@@ -14,7 +14,6 @@ def now() -> str:
 
 
 class AgentMessage(BaseModel):
-    """{ task_id, sender, receiver, status, payload } + history for traceability."""
     message_id: str = Field(default_factory=lambda: str(uuid4()))
     task_id: str
     sender: AgentName
@@ -22,6 +21,7 @@ class AgentMessage(BaseModel):
     status: Status
     payload: dict[str, Any] = Field(default_factory=dict)
     history: list[dict[str, Any]] = Field(default_factory=list)
+    attempts: int = 0          # number of crashed deliveries so far
     timestamp: str = Field(default_factory=now)
     schema_version: str = "1.0"
 
